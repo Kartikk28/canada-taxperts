@@ -60,11 +60,24 @@ export default function App() {
             Digital taxes for <br/>
             <span className="text-blue-500">the modern life.</span>
           </h1>
-          <p className="text-slate-400 text-xl max-w-2xl mx-auto mb-10 font-medium">
+          <p className="text-slate-400 text-xl max-w-2xl mx-auto mb-10 font-medium relative z-10">
             Professional Ontario-wide tax filing from home. Secure, fast, and 100% digital.
           </p>
-          <div className="flex justify-center gap-4 relative z-10">
+          <div className="flex justify-center gap-4 relative z-10 mb-20">
             <a href="#contact" className="px-10 py-5 bg-blue-600 text-white rounded-2xl font-black hover:bg-blue-700 transition-all shadow-xl shadow-blue-900/20">Start Filing</a>
+          </div>
+
+          {/* IMAGE 1: MAIN HERO - High-end workspace */}
+          <div className="relative max-w-5xl mx-auto mt-12 px-4 group">
+            <div className="absolute -inset-1 bg-blue-500/20 rounded-[3.5rem] blur-2xl group-hover:bg-blue-500/30 transition duration-500"></div>
+            <div className="relative bg-[#161b22] rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl aspect-[21/9]">
+              <img 
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop" 
+                alt="Modern Financial Dashboard" 
+                className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-1000"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-transparent to-transparent"></div>
+            </div>
           </div>
         </section>
 
@@ -81,7 +94,7 @@ export default function App() {
                   <div className={`w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6 ${s.color}`}>
                     <s.icon size={24} />
                   </div>
-                  <h3 className="text-2xl font-black mb-2 flex justify-between items-center">
+                  <h3 className="text-2xl font-black mb-2 flex justify-between items-center text-white">
                     {s.title} <ChevronDown size={18} className={`transition-transform ${openService === i ? 'rotate-180' : ''}`} />
                   </h3>
                   <p className="text-slate-400 text-sm font-bold">{s.desc}</p>
@@ -101,10 +114,10 @@ export default function App() {
                 <GraduationCap className="absolute -right-6 -bottom-6 w-48 h-48 text-white/10" />
                 <h3 className="text-3xl font-black mb-6">Student Hub</h3>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3 font-bold text-sm"><CheckCircle2 size={18} className="text-blue-300"/> Tuition Credit Optimization</div>
-                  <div className="flex items-center gap-3 font-bold text-sm"><CheckCircle2 size={18} className="text-blue-300"/> Ontario Rent Credit</div>
+                  <div className="flex items-center gap-3 font-bold text-sm text-white"><CheckCircle2 size={18} className="text-blue-300"/> Tuition Credit Optimization</div>
+                  <div className="flex items-center gap-3 font-bold text-sm text-white"><CheckCircle2 size={18} className="text-blue-300"/> Ontario Rent Credit</div>
                   {activeStudent && (
-                    <div className="bg-white/10 p-4 rounded-2xl text-xs font-bold leading-relaxed animate-in fade-in slide-in-from-bottom-2">
+                    <div className="bg-white/10 p-4 rounded-2xl text-xs font-bold leading-relaxed animate-in fade-in slide-in-from-bottom-2 text-blue-50">
                       💡 Even with $0 income, filing ensures you receive the GST/HST credit and OTB rebates!
                     </div>
                   )}
@@ -115,8 +128,18 @@ export default function App() {
               </div>
             </div>
 
-            {/* CHECKLIST SIDEBAR */}
-            <div className="md:col-span-4">
+            {/* CHECKLIST SIDEBAR + IMAGE 2 */}
+            <div className="md:col-span-4 space-y-6">
+              {/* IMAGE 2: Supporting visual - Abstract Business/Network */}
+              <div className="bg-[#161b22] rounded-[2.5rem] overflow-hidden border border-white/5 h-56 relative group">
+                <img 
+                   src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2340&auto=format&fit=crop" 
+                   alt="Data Analysis" 
+                   className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 transition-all duration-700"
+                />
+                <div className="absolute inset-0 bg-blue-900/20 group-hover:bg-transparent transition-colors"></div>
+              </div>
+
               <div className="bg-[#161b22] border border-white/5 rounded-[3rem] p-8 sticky top-28 shadow-2xl">
                 <h4 className="font-black text-xl mb-6 flex items-center gap-3">
                   <BookOpen size={20} className="text-blue-500" /> 2025 Checklist
@@ -125,10 +148,9 @@ export default function App() {
                   <DocCategory title="Income Slips" items={["T4 (Employment)", "T4A / T5 (Other)"]} />
                   <DocCategory title="Deductions" items={["T2202 Tuition", "Rent/Property Tax"]} />
                 </div>
-                {/* Print logic creates a PDF without needing external libraries */}
                 <button 
                   onClick={() => window.print()}
-                  className="w-full bg-white text-black py-4 rounded-2xl font-black flex items-center justify-center gap-2 hover:bg-blue-600 hover:text-white transition-all"
+                  className="w-full bg-white text-black py-4 rounded-2xl font-black flex items-center justify-center gap-2 hover:bg-blue-600 hover:text-white transition-all shadow-lg"
                 >
                   <Download size={18} /> Print PDF Checklist
                 </button>
@@ -148,19 +170,19 @@ export default function App() {
                 <ContactBox label="Official Email" val="ontariotaxperts@gmail.com" />
               </div>
             </div>
-            {/* Action form - replace YOUR_ID with your Formspree unique code */}
+            
             <form action="https://formspree.io/f/xojaawoe" method="POST" className="bg-[#161b22] p-10 rounded-[3rem] border border-white/5 space-y-6 shadow-2xl">
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Full Name</label>
-                <input name="name" required className="w-full bg-[#0a0c10] border border-white/10 rounded-2xl p-4 outline-none focus:border-blue-500 transition-colors" placeholder="John Doe" />
+                <input name="name" required className="w-full bg-[#0a0c10] border border-white/10 rounded-2xl p-4 outline-none focus:border-blue-500 transition-colors text-white" placeholder="John Doe" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Email Address</label>
-                <input name="email" type="email" required className="w-full bg-[#0a0c10] border border-white/10 rounded-2xl p-4 outline-none focus:border-blue-500 transition-colors" placeholder="email@example.com" />
+                <input name="email" type="email" required className="w-full bg-[#0a0c10] border border-white/10 rounded-2xl p-4 outline-none focus:border-blue-500 transition-colors text-white" placeholder="email@example.com" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Message</label>
-                <textarea name="message" rows={4} className="w-full bg-[#0a0c10] border border-white/10 rounded-2xl p-5 outline-none focus:border-blue-500 transition-colors resize-none" placeholder="How can we help?" />
+                <textarea name="message" rows={4} className="w-full bg-[#0a0c10] border border-white/10 rounded-2xl p-5 outline-none focus:border-blue-500 transition-colors resize-none text-white" placeholder="How can we help?" />
               </div>
               <button type="submit" className="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-lg hover:bg-blue-700 transition-all shadow-xl shadow-blue-600/20">
                 Send Notification
@@ -172,8 +194,8 @@ export default function App() {
 
       <footer className="py-12 border-t border-white/5 text-center bg-[#0a0c10]">
         <div className="flex items-center justify-center gap-3 mb-4">
-          <LogoSVG />
-          <span className="font-black text-lg">Canada Taxperts</span>
+          <Logo />
+          <span className="font-black text-lg text-white ml-2">Canada Taxperts</span>
         </div>
         <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.4em]">© 2025 Digital Tax Filing Ontario</p>
       </footer>
@@ -188,9 +210,9 @@ function Navbar() {
     <nav className="fixed top-0 w-full z-[100] h-24 bg-[#0a0c10]/80 backdrop-blur-xl border-b border-white/5">
       <div className="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <LogoSVG />
+          <Logo />
           <div className="flex flex-col">
-            <span className="font-black text-xl tracking-tighter leading-none">Canada Taxperts</span>
+            <span className="font-black text-xl tracking-tighter leading-none text-white">Canada Taxperts</span>
             <span className="text-[9px] font-black text-blue-500 uppercase tracking-widest mt-1">File From Home</span>
           </div>
         </div>
@@ -204,12 +226,20 @@ function Navbar() {
   );
 }
 
-function LogoSVG() {
+// UPDATE THE SRC BELOW WITH YOUR OWN PNG PATH
+function Logo() {
   return (
-    <div className="flex items-center">
-      {/* Recreating your interlocking link logo with CSS */}
-      <div className="w-6 h-6 border-[3px] border-blue-600 rounded-md -mr-2 relative z-10" />
-      <div className="w-6 h-6 border-[3px] border-slate-700 rounded-md" />
+    <div className="flex items-center overflow-hidden">
+      <img 
+        src="/image1.png" // Ensure your file is in the 'public' folder
+        alt="Canada Taxperts" 
+        /* h-12: Increases the height (Zoomed in)
+           hover:scale-110: Zooms in an extra 10% when hovering
+           transition-transform: Makes the zoom smooth
+        */
+        className="h-12 w-auto object-contain transition-transform duration-300 ease-in-out hover:scale-110 cursor-pointer"
+        onError={(e) => { e.target.src = "https://i.ibb.co/v4mS88D/tax-logo-interlocking.png" }} 
+      />
     </div>
   );
 }
